@@ -194,6 +194,7 @@ readColours();
 new MutationObserver(() => { readColours(); redrawAll(); }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColours(); redrawAll(); });
 const alpha = (c, a) => c.replace("rgb(", "rgba(").replace(")", `,${a})`);
+const label = (g, text, x, y) => { g.save(); g.lineWidth = 5; g.lineJoin = "round"; g.strokeStyle = col.bg; g.strokeText(text, x, y); g.restore(); g.fillText(text, x, y); };
 
 function ctx(cv) {
   const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
@@ -272,8 +273,8 @@ function draw1(t) {
   g.globalAlpha = 1;
   // labels
   g.font = "600 14px Inter, sans-serif"; g.fillStyle = col.mute; g.textAlign = "left";
-  g.fillText(t < 1.1 ? "two lead nuclei" : burst < 0.3 ? "almond-shaped overlap" : "more particles fly sideways", 12, 22);
-  if (out > 0) { g.textAlign = "right"; g.fillText("shaded: particles counted by direction", W - 12, H - 12); }
+  label(g, t < 1.1 ? "two lead nuclei" : burst < 0.3 ? "almond-shaped overlap" : "more particles fly sideways", 12, 22);
+  if (out > 0) { g.textAlign = "right"; label(g, "shaded: particles counted by direction", W - 12, H - 12); }
 }
 cent.addEventListener("input", newCollision);
 document.getElementById("play1").addEventListener("click", newCollision);
